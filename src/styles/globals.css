@@ -4,13 +4,8 @@
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
     --color-primary: #f67280;
     --color-primary-content: #101828;
-    --color-complementary: #355c7d;
-    --background-image-noise: linear-gradient(
-            to bottom,
-            color-mix(in oklab, var(--color-gray-950) 0%, transparent),
-            color-mix(in oklab, var(--color-gray-950) 100%, transparent)
-        ),
-        url('/images/noise.png');
+    --color-complementary: #1a1a2e;
+    --color-surface: #16213e;
 }
 
 @layer base {
@@ -22,47 +17,27 @@
         @apply text-2xl font-bold sm:text-3xl;
     }
 
-    a:not(.btn) {
+    a:not(.btn):not(.no-underline) {
         @apply underline transition hover:opacity-80;
     }
 
-    pre {
-        @apply p-6 overflow-x-auto rounded-lg;
-    }
-
-    :not(pre) > code {
-        @apply px-1 py-0.5 font-mono rounded bg-gray-900 text-primary;
-        font-size: 0.9em;
+    a.no-underline {
+        @apply no-underline;
     }
 }
 
 @layer components {
-    .markdown {
-        > * {
-            @apply my-6;
-        }
-
-        :where(h1, h2) {
-            @apply mt-12 mb-6;
-        }
-
-        > :first-child {
-            @apply mt-0;
-        }
-
-        > :last-child {
-            @apply mb-0;
-        }
-    }
-
     .btn {
-        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-semibold no-underline transition-colors;
-        padding: var(--btn-py, 0.875rem) var(--btn-px, 1.25rem);
+        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-semibold no-underline transition-all rounded-lg;
+        padding: var(--btn-py, 0.75rem) var(--btn-px, 1.25rem);
         font-size: var(--btn-font-size, 0.875rem);
-        border-radius: var(--btn-border-radius, 0.25rem);
 
         &:hover {
-            @apply bg-primary/85;
+            @apply bg-primary/85 scale-[1.02];
+        }
+
+        &:active {
+            @apply scale-[0.98];
         }
 
         &:disabled {
@@ -70,9 +45,37 @@
         }
     }
 
+    .btn-outline {
+        @apply bg-transparent text-white border-2 border-white/20;
+
+        &:hover {
+            @apply bg-white/10 border-white/40;
+        }
+    }
+
     .btn-lg {
         --btn-font-size: 1.125rem;
         --btn-px: 1.5rem;
-        --btn-py: 1.125rem;
+        --btn-py: 1rem;
+    }
+
+    .stat-card {
+        @apply flex flex-col items-center justify-center p-8 rounded-2xl bg-surface text-center;
+    }
+
+    .service-card {
+        @apply p-8 rounded-2xl bg-surface transition-all hover:bg-surface/80 hover:-translate-y-1;
+    }
+
+    .service-icon {
+        @apply w-14 h-14 flex items-center justify-center rounded-xl bg-primary/15 text-primary mb-5;
+    }
+
+    .cta-card {
+        @apply text-center p-10 sm:p-16 rounded-3xl bg-surface;
+    }
+
+    .form-input {
+        @apply w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder:text-gray-500 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition;
     }
 }
